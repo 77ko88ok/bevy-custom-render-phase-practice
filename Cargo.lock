@@ -449,6 +449,8 @@ name = "bevy-custom-render-phase-practice"
 version = "0.1.0"
 dependencies = [
  "bevy",
+ "indexmap",
+ "nonmax",
 ]
 
 [[package]]

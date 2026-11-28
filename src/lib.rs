@@ -1,4 +1,5 @@
 pub use std::ops::Range;
+pub use std::f32::consts::FRAC_PI_2;
 
 // Bevy のビューポート (Viewport) 定義。カメラの描画領域（スクリーン上の矩形領域）を制御します。
 pub use bevy::camera::Viewport;

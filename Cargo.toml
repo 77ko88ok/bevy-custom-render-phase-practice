@@ -5,13 +5,18 @@ edition = "2024"
 
 [dependencies]
 bevy = {version = "0.20" , default-features = false, features = ["3d", "ui", "dynamic_linking"]}
-indexmap = {version="latest"}
-nonmap = {version="latest"}
+indexmap = "2.14.2"
+nonmax = "0.5.5"
+
 
 # Enable a small amount of optimization in the dev profile.
 [profile.dev]
-opt-level = 1
+opt-level = 0
+debug = true
+incremental = true
 
 # Enable a large amount of optimization in the dev profile for dependencies.
 [profile.dev.package."*"]
-opt-level = 3
+opt-level = 0
+debug = true
+incremental = true
