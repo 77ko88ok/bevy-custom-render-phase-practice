@@ -5,6 +5,8 @@ edition = "2024"
 
 [dependencies]
 bevy = {version = "0.20" , default-features = false, features = ["3d", "ui", "dynamic_linking"]}
+indexmap = {version="latest"}
+nonmap = {version="latest"}
 
 # Enable a small amount of optimization in the dev profile.
 [profile.dev]
