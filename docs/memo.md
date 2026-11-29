@@ -2,6 +2,12 @@
 
 ### to do
 - [ ] custom render phase プラグインの整理
+    - [ ] descriptor
+    - [ ] getbatch
+    - [ ] fullbatch
+    - [ ] extract_camera_phases
+    - [ ] queue_custom_meshes
+    - [ ] custom_draw_system
 
 ### to learn
 - mesh_functions::mesh_position_local_to_world
@@ -9,3 +15,4 @@
 - fragmentのvec4
 - Mesh3dとMeshMaterial3dの違い
 - トレイト
+- type
