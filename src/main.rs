@@ -3,7 +3,7 @@ use bevy_custom_render_phase_practice::*;
 mod world_setup;
 use world_setup::world_setup;
 
-mod stencil_pipeline;
+mod custom_render_phase;
 
 
 
