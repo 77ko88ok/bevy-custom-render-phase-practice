@@ -67,3 +67,29 @@ impl Plugin for MeshStencilPhasePlugin {
 }
 
 
+
+/*
+```
+/// カスタムレンダーフェーズを登録・構築する自作プラグイン
+/// 以下のすべてをまとめてシステムに組み込むプラグイン
+impl Plugin for MeshStencilPhasePlugin
+
+/// メッシュの属性やキーに応じてパイプラインディスクリプタ(ラベル付け)を構築 (特殊化) するトレイトの実装
+impl SpecializedMeshPipeline for StencilPipeline
+
+// バッチデータの取得用トレイト (GetBatchData) の実装
+impl GetBatchData for StencilPipeline
+
+// フルバッチデータ取得トレイト (GetFullBatchData) の実装
+impl GetFullBatchData for StencilPipeline 
+
+/// カメラごとのフェーズ抽出システム
+fn extract_camera_phases
+
+/// フェーズにどのメッシュを追加するかを決定・キューイングするシステム
+fn queue_custom_meshes
+
+/// レンダーパスを構築して実際にステンシルフェーズを描画実行するシステム
+fn custom_draw_system
+```
+*/
