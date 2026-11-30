@@ -12,7 +12,7 @@ nonmax = "0.5.5"
 # Enable a small amount of optimization in the dev profile.
 [profile.dev]
 opt-level = 0
-debug = true
+debug = "line-tables-only"
 incremental = true
 
 # Enable a large amount of optimization in the dev profile for dependencies.

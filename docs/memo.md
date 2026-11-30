@@ -2,7 +2,8 @@
 
 ### to do
 - [ ] custom render phase プラグインの整理
-    - [ ] descriptor
+    - [x] descriptor
+    - [ ] phase_item
     - [ ] getbatch
     - [ ] fullbatch
     - [ ] extract_camera_phases
@@ -16,3 +17,6 @@
 - Mesh3dとMeshMaterial3dの違い
 - トレイト
 - type
+- RenderPipelineDescriptor
+- ..default()
+- primitive

@@ -13,6 +13,9 @@ impl Plugin for MeshStencilPhasePlugin
 /// メッシュの属性やキーに応じてパイプラインディスクリプタ(ラベル付け)を構築 (特殊化) するトレイトの実装
 impl SpecializedMeshPipeline for StencilPipeline
 
+/// フェーズアイテム構造体・トレイト
+impl PhaseItem for Stencil3d 
+
 // バッチデータの取得用トレイト (GetBatchData) の実装
 impl GetBatchData for StencilPipeline
 
