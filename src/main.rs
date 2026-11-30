@@ -6,7 +6,6 @@ use world_setup::world_setup;
 mod custom_render_phase;
 
 
-
 fn main() {
     App::new()
     .add_plugins(

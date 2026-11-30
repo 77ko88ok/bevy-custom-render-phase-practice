@@ -1,6 +1,6 @@
 use bevy_custom_render_phase_practice::*;
 
-use crate::stencil_pipeline::DrawStencil;
+use crate::custom_render_phase::DrawStencil;
 
 pub fn world_setup (
     mut commands: Commands,
