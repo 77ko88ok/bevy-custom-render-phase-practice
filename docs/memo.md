@@ -3,7 +3,7 @@
 ### to do
 - [ ] custom render phase プラグインの整理
     - [x] descriptor
-    - [ ] phase_item
+    - [x] phase_item
     - [ ] getbatch
     - [ ] fullbatch
     - [ ] extract_camera_phases
@@ -20,3 +20,4 @@
 - RenderPipelineDescriptor
 - ..default()
 - primitive
+- SRes
