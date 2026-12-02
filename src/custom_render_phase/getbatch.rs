@@ -10,14 +10,14 @@ impl GetBatchData for StencilPipeline {
     type BufferData = MeshUniform;
 
     fn get_batch_data(
-        (mesh_instance, mesh_allocator): &SystemParamItem<Self::Param>,
+        (mesh_instances, mesh_allocator): &SystemParamItem<Self::Param>,
         (_entity, main_entity): (Entity, MainEntity),
     
     ) -> Option <(
         Self::BufferData,
         Option<(Self::BatchSetCompareData, Self::BatchCompareData)>,
     )> {
-        let RenderMeshInstances::CpuBuilding{ref mesh_instances} = **mesh_instances else {
+        let RenderMeshInstances::CpuBuilding(ref mesh_instances) = **mesh_instances else {
             error!(
                 "`get_batch_data` should never be called in GPU mesh uniform building mode"
             );
@@ -25,14 +25,15 @@ impl GetBatchData for StencilPipeline {
         };
 
         let mesh_instance = mesh_instances.get(&main_entity)?;
-        let first_vertex_index = match mesh_allocator.mesh_vertex_slice(&mesh_instance.mesh_asset_id()) {
-            Some(mesh_vertex_slice) => mesh_vertex_slice.range.start,
-            None => 0,
-        };
+        let first_vertex_index = 
+            match mesh_allocator.mesh_vertex_slice(&mesh_instance.mesh_asset_id()) {
+                Some(mesh_vertex_slice) => mesh_vertex_slice.range.start,
+                None => 0,
+            };
 
         let metadata_index = mesh_allocator
             .mesh_metadata_slice(&mesh_instance.mesh_asset_id())
-            .map(|mesh_metadata_slice)| mesh_metadata_slice.range.start);
+            .map(|mesh_metadata_slice| mesh_metadata_slice.range.start);
 
         let mesh_uniform = MeshUniform::new(
             &mesh_instance.transforms,

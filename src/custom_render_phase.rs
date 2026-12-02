@@ -33,6 +33,13 @@ fn custom_draw_system
 ```
 */
 
+mod descriptor;
+mod phase_item;
+mod getbatch;
+mod extract_camera_phases;
+mod queue_custom_meshes;
+mod custom_draw_system;
+
 
 #[derive(Component, ExtractComponent, Clone, Copy, Default)]
 #[extract_app(RenderApp)]

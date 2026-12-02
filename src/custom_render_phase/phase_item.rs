@@ -14,7 +14,7 @@ type DrawMesh3dStencil = (
 
 // custom render phaseで描画するentityごとのデータ構造体
 // ViewSortedRenderPhaseで必要になる
-struct Stencil3d {
+pub struct Stencil3d {
 
     // viewからの距離に基づいてオブジェクトをソートする
     pub sorting_info: TransparentSortingInfo3d, 

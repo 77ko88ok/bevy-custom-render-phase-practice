@@ -5,9 +5,10 @@
     - [x] descriptor
     - [x] phase_item
     - [x] getbatch
-    - [ ] extract_camera_phases
-    - [ ] queue_custom_meshes
-    - [ ] custom_draw_system
+    - [x] extract_camera_phases
+    - [x] queue_custom_meshes
+    - [x] custom_draw_system
+    - [ ] custom_render_phaseの整合性調整
 
 ### to learn
 - mesh_functions::mesh_position_local_to_world
