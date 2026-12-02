@@ -4,8 +4,7 @@
 - [ ] custom render phase プラグインの整理
     - [x] descriptor
     - [x] phase_item
-    - [ ] getbatch
-    - [ ] fullbatch
+    - [x] getbatch
     - [ ] extract_camera_phases
     - [ ] queue_custom_meshes
     - [ ] custom_draw_system
@@ -21,3 +20,4 @@
 - ..default()
 - primitive
 - SRes
+- ref
