@@ -1,29 +1,36 @@
 use bevy_custom_render_phase_practice::*;
 
+use crate::custom_render_phase::DrawStencil;
+
+use super::descriptor::StencilPipeline;
+use super::phase_item::{
+    Stencil3d,
+    DrawMesh3dStencil,
+};
 
 // materialのロード官僚町などで特殊化を保留しているメッシュキューを保持する構造体
 // PendingQueues参照
 #[derive(Default, Deref, DerefMut, Resource)]
-struct PendingCustomMeshQueues(pub PendingQueues);
+pub struct PendingCustomMeshQueues(pub PendingQueues);
 
 
 // フェーズにどのメッシュを追加するかを決めて、キューに登録するシステム
 // ここが肝らしい
 
-fn queue_custom_meshes(
+pub fn queue_custom_meshes(
     custom_draw_functions: Res<DrawFunctions<Stencil3d>>,
-    mut pipeline: ResMut<SpecializedMeshPipelinesM<StencilPipeline>>,
+    mut pipelines: ResMut<SpecializedMeshPipelines<StencilPipeline>>,
     pipeline_cache: Res<PipelineCache>,
     custom_draw_pipeline: Res<StencilPipeline>,
     render_meshes: Res<RenderAssets<RenderMesh>>,
     render_mesh_instances: Res<RenderMeshInstances>,
     maybe_batched_instance_buffers: Option<Res<BatchedInstanceBuffers<MeshUniform, MeshInputUniform>>,>,
-    mut custom_render_phases: ResMutM<ViewSortedRenderPhases<Stencil3d>>,
-    mut views: QueryM<(&ExtractedView, &RenderVisibleEntities)>,
+    mut custom_render_phases: ResMut<ViewSortedRenderPhases<Stencil3d>>,
+    mut views: Query<(&ExtractedView, &RenderVisibleEntities)>,
     view_key_cache: Res<ViewKeyCache>,
-    dirty_specializations: Res<DiertySpecialization>,
+    dirty_specializations: Res<DirtySpecializations>,
     mut pending_custom_mesh_queues: ResMut<PendingCustomMeshQueues>,
-    has_marker: Query<(), WithM<DrawStencil>>,
+    has_marker: Query<(), With<DrawStencil>>,
     mut mesh_instances_queued_this_iteration_scratch_space: Local<MainEntityHashSet>,
 ) {
     for (view, visible_entities) in &mut views {
@@ -45,12 +52,12 @@ fn queue_custom_meshes(
         let view_pending_custom_mesh_queues = pending_custom_mesh_queues.prepare_for_new_frame(view.retained_view_entity);
 
         // 再特殊化が必要なメッシュと削除されたメッシュをフェーズから除外
-        for &main_entity in dierty_specializations.iter_to_dequeue(view.retained_view_entity, render_visible_mesh_entities) {
+        for &main_entity in dirty_specializations.iter_to_dequeue(view.retained_view_entity, render_visible_mesh_entities) {
             custom_phase.remove(Entity::PLACEHOLDER, main_entity);
         }
 
         // queueに含めるメッシュの処理
-        for (render_entity, visible_entity) in dierty_specializations.iter_to_queue(
+        for (render_entity, visible_entity) in dirty_specializations.iter_to_queue(
             view.retained_view_entity,
             render_visible_mesh_entities,
             &view_pending_custom_mesh_queues.prev_frame,
@@ -70,11 +77,11 @@ fn queue_custom_meshes(
                 continue;
             };
 
-            let Some(mesh) = render_mesh.get(mesh_instance.mesh_asset_id()) else {
+            let Some(mesh) = render_meshes.get(mesh_instance.mesh_asset_id()) else {
                 continue;
             };
 
-            let mut mesh_key - view_key;
+            let mut mesh_key = view_key;
             mesh_key |= MeshPipelineKey::from_primitive_topology_and_strip_index(
                 mesh.primitive_topology(),
                 mesh.index_format(),
@@ -82,7 +89,7 @@ fn queue_custom_meshes(
 
             // パイプラインキャッシュから特殊化パイプラインIDを取得
             let pipeline_id = pipelines.specialize(
-                *pipeline_cache,
+                &pipeline_cache,
                 &custom_draw_pipeline,
                 mesh_key,
                 &mesh.layout,
@@ -116,7 +123,7 @@ fn queue_custom_meshes(
                         depth_bias: 0.0,
                     },
                     distance: FloatOrd(0.0),
-                    entityL: (Entity::PLACEHOLDER, *visible_entity),
+                    entity: (Entity::PLACEHOLDER, *visible_entity),
                     pipeline: pipeline_id,
                     draw_function: draw_custom,
                     batch_range: 0..1,

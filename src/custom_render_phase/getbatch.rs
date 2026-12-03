@@ -1,8 +1,10 @@
 use bevy_custom_render_phase_practice::*;
 
+use super::descriptor::StencilPipeline;
+
 // バッチデータ取得トレイト
 impl GetBatchData for StencilPipeline {
-    type Param = (SRes<RenderMeshInstance>, SRes<MeshAllocator>);
+    type Param = (SRes<RenderMeshInstances>, SRes<MeshAllocator>);
 
     // バッチセットデータにAssetId<Mesh>を配置して、異なるメッシュアイテムを描画するのを防ぐ
     type BatchSetCompareData = AssetId<Mesh>;
@@ -56,7 +58,7 @@ impl GetBatchData for StencilPipeline {
 impl GetFullBatchData for StencilPipeline {
     type BufferInputData = MeshInputUniform;
 
-    fn get_index_and_compare_data (
+    fn get_index_and_compare_data(
         (mesh_instances, _): &SystemParamItem<Self::Param>, 
         main_entity: MainEntity,
     ) -> Option <(
@@ -85,20 +87,30 @@ impl GetFullBatchData for StencilPipeline {
     }
 
     fn get_binned_batch_data(
-        (mesh_instances, mesh_allocator): &SystemParamItem<SelfL::Param>, main_entityL: MainEntity,
+        (mesh_instances, mesh_allocator): &SystemParamItem<Self::Param>, main_entity: MainEntity,
     ) -> Option<Self::BufferData> {
 
-        let RenderMeshInstances::CpuBuilding(ref mesh_instances.mesh_asset_id()) {
-            Some(mesh_vertex_slice) => mesh_vertex_slice.range.start,
-            None => 0,
+        let RenderMeshInstances::CpuBuilding(ref mesh_instances) = **mesh_instances else {
+            error!(
+                "`get_binned_batch_data` should never be called in GPU mesh uniform building mode"
+            );
+            return None;
         };
+        
+        let mesh_instance = mesh_instances.get(&main_entity)?;
+        
+        let first_vertex_index = 
+            match mesh_allocator.mesh_vertex_slice(&mesh_instance.mesh_asset_id()) {
+                Some(mesh_vertex_slice) => mesh_vertex_slice.range.start,
+                None => 0,
+            };
 
         let metadata_index = mesh_allocator
             .mesh_metadata_slice(&mesh_instance.mesh_asset_id())
             .map(|mesh_metadata_slice| mesh_metadata_slice.range.start);
 
         Some(MeshUniform::new(
-            &mesh_instance.tranforms,
+            &mesh_instance.transforms,
             first_vertex_index,
             mesh_instance.material_bindings_index().slot,
             None,

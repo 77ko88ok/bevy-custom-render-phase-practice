@@ -1,5 +1,7 @@
 use bevy_custom_render_phase_practice::*;
 
+use crate::custom_render_phase::SHADER_ASSET_PATH;
+
 // 公式example specialized_mesh_pipelineを参照
 
 #[derive(Resource)]
@@ -8,7 +10,7 @@ pub struct StencilPipeline {
     shader_handle: Handle<Shader>,
 }
 
-fn init_stencil_pipeline(
+pub fn init_stencil_pipeline(
     mut commands: Commands,
     mesh_pipeline: Res<MeshPipeline>,
     asset_server: Res<AssetServer>,
@@ -21,12 +23,12 @@ fn init_stencil_pipeline(
     );
 }
 
-impl SpecializaedMeshPipeline for StencilPipeline {
+impl SpecializedMeshPipeline for StencilPipeline {
     type Key = MeshPipelineKey;
     
     fn specialize(
         &self,
-        key: self::key,
+        key: Self::Key,
         layout: &MeshVertexBufferLayoutRef,
 
     ) -> Result<RenderPipelineDescriptor, SpecializedMeshPipelineError> {
@@ -35,13 +37,13 @@ impl SpecializaedMeshPipeline for StencilPipeline {
 
         // メッシュの位置データのみを取得する
         // この公式例ではメッシュの位置情報のみを使用
-        if layout.0.contaions(Mesh::ATTRIBUTE_POSITION) {
+        if layout.0.contains(Mesh::ATTRIBUTE_POSITION) {
 
             // 圧縮頂点があれば拾う
             if layout
                 .0
                 .get_attribute_compression()
-                .contaions(MeshAttributeCompressionFlags::COMPRESS_POSITION)
+                .contains(MeshAttributeCompressionFlags::COMPRESS_POSITION)
             {
                 shader_defs.push("VERTEX_POSITIONS_COMPRESSED".into());
             }
@@ -68,7 +70,7 @@ impl SpecializaedMeshPipeline for StencilPipeline {
 
             // 頂点シェーダーの設定
             vertex: VertexState {
-                shader: self.shader_hander.clone(),
+                shader: self.shader_handle.clone(),
                 shader_defs: shader_defs.clone(),
                 buffers: vec![vertex_buffer_layout],
                 ..default()
@@ -96,9 +98,10 @@ impl SpecializaedMeshPipeline for StencilPipeline {
                 strip_index_format: key.strip_index_format(),
                 cull_mode: Some(Face::Back),
                 ..default()
-            }
+            },
 
             // MSAA用パイプライン特殊化を省略？
+            ..default()
 
         }
         )

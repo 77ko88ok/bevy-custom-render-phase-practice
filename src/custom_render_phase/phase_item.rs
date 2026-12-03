@@ -3,7 +3,7 @@ use bevy_custom_render_phase_practice::*;
 // Bevyのレンダリングコマンド
 // タプル型エイリアス
 
-type DrawMesh3dStencil = (
+pub type DrawMesh3dStencil = (
     
     SetItemPipeline,              // パイプラインをレンダーパスに設定
     SetMeshViewBindGroup<0>,      // グループ0にバインディング
@@ -103,7 +103,7 @@ impl SortedPhaseItem for Stencil3d {
 
     #[inline]
     fn sort(items: &mut IndexMap<(Entity, MainEntity), Stencil3d, EntityHash>) {
-        items.sort_by_key(|_, phase_item: &Stencil3d| phase.distance);
+        items.sort_by_key(|_, phase_item: &Stencil3d| phase_item.distance);
     }
 
     fn recalculate_sort_keys(
@@ -112,7 +112,7 @@ impl SortedPhaseItem for Stencil3d {
     ) {
         let rangefinder = view.rangefinder3d();
         for item in items.values_mut() {
-            item.distance = FloatOrd(item.sorting_info.sort_distance(&rangefinder3d));
+            item.distance = FloatOrd(item.sorting_info.sort_distance(&rangefinder));
         }
     }
 

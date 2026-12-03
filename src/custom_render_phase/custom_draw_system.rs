@@ -1,13 +1,15 @@
 use bevy_custom_render_phase_practice::*;
 
+use super::phase_item::Stencil3d;
+
 // render pathを構築して、stencil phaseを描画する
-fn custom_draw_system(
+pub fn custom_draw_system(
     world: &World,
     view: ViewQuery<(
         &ExtractedCamera,
         &ExtractedView,
         &ViewTarget,
-        OptionM<&MainPassResolutionOverride>,
+        Option<&MainPassResolutionOverride>,
     )>,
     stencil_phases: Res<ViewSortedRenderPhases<Stencil3d>>,
     mut ctx: RenderContext,

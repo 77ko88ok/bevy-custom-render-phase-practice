@@ -1,9 +1,11 @@
 use bevy_custom_render_phase_practice::*;
 
+use super::phase_item::Stencil3d;
+
 // カメラごとのフェーズ抽出システム
 // メインワールドから抽出してレンダーワールドにリソースを追加する
 
-fn extract_camera_phases(
+pub fn extract_camera_phases(
     mut stencil_phases: ResMut<ViewSortedRenderPhases<Stencil3d>>,
     cameras: Extract<Query<(Entity, &Camera), With<Camera3d>>>,
     mut live_entities: Local<HashSet<RetainedViewEntity>>,

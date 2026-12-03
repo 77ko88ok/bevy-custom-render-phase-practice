@@ -40,6 +40,25 @@ mod extract_camera_phases;
 mod queue_custom_meshes;
 mod custom_draw_system;
 
+use descriptor::{
+    StencilPipeline,
+    init_stencil_pipeline,
+};
+use phase_item::{
+    Stencil3d,
+    DrawMesh3dStencil
+};
+
+use extract_camera_phases::extract_camera_phases;
+
+use queue_custom_meshes::{
+    PendingCustomMeshQueues,
+    queue_custom_meshes,
+};
+
+use custom_draw_system::custom_draw_system;
+
+
 
 #[derive(Component, ExtractComponent, Clone, Copy, Default)]
 #[extract_app(RenderApp)]

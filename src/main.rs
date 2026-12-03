@@ -4,7 +4,7 @@ mod world_setup;
 use world_setup::world_setup;
 
 mod custom_render_phase;
-use custom_render_phase::MeshStencilPhasePluginl;
+use custom_render_phase::MeshStencilPhasePlugin;
 
 fn main() {
     App::new()
@@ -17,4 +17,5 @@ fn main() {
     .add_systems(Startup, world_setup)
     .run();
 }
+
 

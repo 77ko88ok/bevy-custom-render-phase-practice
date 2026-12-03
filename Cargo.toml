@@ -4,7 +4,9 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-bevy = {version = "0.20" , default-features = false, features = ["3d", "ui", "dynamic_linking"]}
+bevy = {version = "0.20" , default-features = false, features = ["3d", "ui"
+]}
+#, "dynamic_linking"]}
 indexmap = "2.14.2"
 nonmax = "0.5.5"
 
@@ -18,5 +20,5 @@ incremental = true
 # Enable a large amount of optimization in the dev profile for dependencies.
 [profile.dev.package."*"]
 opt-level = 0
-debug = true
+debug = "line-tables-only"
 incremental = true

@@ -5,7 +5,7 @@ import bevy_pbr::render::{
 import bevy_render::utils::decompress_vertex_position;
 
 struct Vertex {
-    @builtin(instance_index) instance_index: u32;
+    @builtin(instance_index) instance_index: u32,
 
     @if(VERTEX_POSITIONS_COMPRESSED)
     @location(0) compressed_position: vec4<f32>,
@@ -33,7 +33,7 @@ fn vertex(vertex: Vertex) -> VertexOutput {
     );
 }
 @else {
-    let vertex_position - vertex.position;
+    let vertex_position = vertex.position;
 }
 
     out.world_position = mesh_functions::mesh_position_local_to_world(world_from_local, vec4(vertex_position, 1.0));
@@ -45,5 +45,5 @@ fn vertex(vertex: Vertex) -> VertexOutput {
 
 @fragment
 fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
-    return Vec4(1.0, 0.0, 0.0, 1.0);
+    return vec4(1.0, 0.0, 0.0, 1.0);
 }
