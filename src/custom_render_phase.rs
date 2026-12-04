@@ -38,7 +38,7 @@ mod phase_item;
 mod getbatch;
 mod extract_camera_phases;
 mod queue_custom_meshes;
-mod custom_draw_system;
+mod custom_draw_system_annotated;
 
 use descriptor::{
     StencilPipeline,
@@ -56,7 +56,7 @@ use queue_custom_meshes::{
     queue_custom_meshes,
 };
 
-use custom_draw_system::custom_draw_system;
+use custom_draw_system_annotated::custom_draw_system;
 
 
 

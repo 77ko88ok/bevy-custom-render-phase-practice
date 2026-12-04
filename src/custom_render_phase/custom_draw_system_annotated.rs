@@ -4,6 +4,7 @@ use super::phase_item::Stencil3d;
 
 // ============================================================================
 // custom_draw_system_annotated.rs
+// made by neotron 3.5 super VL
 //
 // Bevy 0.20 対応。カスタムレンダーフェーズ（ステンシルパス）を描画する
 // システム `custom_draw_system` の引数を減らし、処理の意図をわかりやすく
