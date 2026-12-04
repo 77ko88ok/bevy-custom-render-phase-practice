@@ -1,0 +1,458 @@
+**glam > u8 > u8vec2**
+
+# Module: u8::u8vec2
+
+## Contents
+
+**Structs**
+
+- [`U8Vec2`](#u8vec2) - A 2-dimensional vector.
+
+**Functions**
+
+- [`u8vec2`](#u8vec2) - Creates a 2-dimensional vector.
+
+---
+
+## glam::u8::u8vec2::U8Vec2
+
+*Struct*
+
+A 2-dimensional vector.
+
+**Fields:**
+- `x: u8`
+- `y: u8`
+
+**Methods:**
+
+- `fn new(x: u8, y: u8) -> Self` - Creates a new vector.
+- `fn splat(v: u8) -> Self` - Creates a vector with all elements set to `v`.
+- `fn map<F>(self: Self, f: F) -> Self` - Returns a vector containing each element of `self` modified by a mapping function `f`.
+- `fn select(mask: BVec2, if_true: Self, if_false: Self) -> Self` - Creates a vector from the elements in `if_true` and `if_false`, selecting which to use
+- `fn from_array(a: [u8; 2]) -> Self` - Creates a new vector from an array.
+- `fn to_array(self: &Self) -> [u8; 2]` - Converts `self` to `[x, y]`
+- `fn from_slice(slice: &[u8]) -> Self` - Creates a vector from the first 2 values in `slice`.
+- `fn write_to_slice(self: Self, slice: & mut [u8])` - Writes the elements of `self` to the first 2 elements in `slice`.
+- `fn extend(self: Self, z: u8) -> U8Vec3` - Creates a 3D vector from `self` and the given `z` value.
+- `fn with_x(self: Self, x: u8) -> Self` - Creates a 2D vector from `self` with the given value of `x`.
+- `fn with_y(self: Self, y: u8) -> Self` - Creates a 2D vector from `self` with the given value of `y`.
+- `fn dot(self: Self, rhs: Self) -> u8` - Computes the dot product of `self` and `rhs`.
+- `fn dot_into_vec(self: Self, rhs: Self) -> Self` - Returns a vector where every component is the dot product of `self` and `rhs`.
+- `fn min(self: Self, rhs: Self) -> Self` - Returns a vector containing the minimum values for each element of `self` and `rhs`.
+- `fn max(self: Self, rhs: Self) -> Self` - Returns a vector containing the maximum values for each element of `self` and `rhs`.
+- `fn clamp(self: Self, min: Self, max: Self) -> Self` - Component-wise clamping of values, similar to [`u8::clamp`].
+- `fn min_element(self: Self) -> u8` - Returns the horizontal minimum of `self`.
+- `fn max_element(self: Self) -> u8` - Returns the horizontal maximum of `self`.
+- `fn min_position(self: Self) -> usize` - Returns the index of the first minimum element of `self`.
+- `fn max_position(self: Self) -> usize` - Returns the index of the first maximum element of `self`.
+- `fn element_sum(self: Self) -> u8` - Returns the sum of all elements of `self`.
+- `fn element_product(self: Self) -> u8` - Returns the product of all elements of `self`.
+- `fn cmpeq(self: Self, rhs: Self) -> BVec2` - Returns a vector mask containing the result of a `==` comparison for each element of
+- `fn cmpne(self: Self, rhs: Self) -> BVec2` - Returns a vector mask containing the result of a `!=` comparison for each element of
+- `fn cmpge(self: Self, rhs: Self) -> BVec2` - Returns a vector mask containing the result of a `>=` comparison for each element of
+- `fn cmpgt(self: Self, rhs: Self) -> BVec2` - Returns a vector mask containing the result of a `>` comparison for each element of
+- `fn cmple(self: Self, rhs: Self) -> BVec2` - Returns a vector mask containing the result of a `<=` comparison for each element of
+- `fn cmplt(self: Self, rhs: Self) -> BVec2` - Returns a vector mask containing the result of a `<` comparison for each element of
+- `fn length_squared(self: Self) -> u8` - Computes the squared length of `self`.
+- `fn manhattan_distance(self: Self, rhs: Self) -> u8` - Computes the [manhattan distance] between two points.
+- `fn checked_manhattan_distance(self: Self, rhs: Self) -> Option<u8>` - Computes the [manhattan distance] between two points.
+- `fn chebyshev_distance(self: Self, rhs: Self) -> u8` - Computes the [chebyshev distance] between two points.
+- `fn as_vec2(self: Self) -> crate::Vec2` - Casts all elements of `self` to `f32`.
+- `fn as_dvec2(self: Self) -> crate::DVec2` - Casts all elements of `self` to `f64`.
+- `fn as_i8vec2(self: Self) -> crate::I8Vec2` - Casts all elements of `self` to `i8`.
+- `fn as_i16vec2(self: Self) -> crate::I16Vec2` - Casts all elements of `self` to `i16`.
+- `fn as_u16vec2(self: Self) -> crate::U16Vec2` - Casts all elements of `self` to `u16`.
+- `fn as_ivec2(self: Self) -> crate::IVec2` - Casts all elements of `self` to `i32`.
+- `fn as_uvec2(self: Self) -> crate::UVec2` - Casts all elements of `self` to `u32`.
+- `fn as_i64vec2(self: Self) -> crate::I64Vec2` - Casts all elements of `self` to `i64`.
+- `fn as_u64vec2(self: Self) -> crate::U64Vec2` - Casts all elements of `self` to `u64`.
+- `fn checked_add(self: Self, rhs: Self) -> Option<Self>` - Returns a vector containing the wrapping addition of `self` and `rhs`.
+- `fn checked_sub(self: Self, rhs: Self) -> Option<Self>` - Returns a vector containing the wrapping subtraction of `self` and `rhs`.
+- `fn checked_mul(self: Self, rhs: Self) -> Option<Self>` - Returns a vector containing the wrapping multiplication of `self` and `rhs`.
+- `fn checked_div(self: Self, rhs: Self) -> Option<Self>` - Returns a vector containing the wrapping division of `self` and `rhs`.
+- `fn wrapping_add(self: Self, rhs: Self) -> Self` - Returns a vector containing the wrapping addition of `self` and `rhs`.
+- `fn wrapping_sub(self: Self, rhs: Self) -> Self` - Returns a vector containing the wrapping subtraction of `self` and `rhs`.
+- `fn wrapping_mul(self: Self, rhs: Self) -> Self` - Returns a vector containing the wrapping multiplication of `self` and `rhs`.
+- `fn wrapping_div(self: Self, rhs: Self) -> Self` - Returns a vector containing the wrapping division of `self` and `rhs`.
+- `fn saturating_add(self: Self, rhs: Self) -> Self` - Returns a vector containing the saturating addition of `self` and `rhs`.
+- `fn saturating_sub(self: Self, rhs: Self) -> Self` - Returns a vector containing the saturating subtraction of `self` and `rhs`.
+- `fn saturating_mul(self: Self, rhs: Self) -> Self` - Returns a vector containing the saturating multiplication of `self` and `rhs`.
+- `fn saturating_div(self: Self, rhs: Self) -> Self` - Returns a vector containing the saturating division of `self` and `rhs`.
+- `fn checked_add_signed(self: Self, rhs: I8Vec2) -> Option<Self>` - Returns a vector containing the wrapping addition of `self` and signed vector `rhs`.
+- `fn wrapping_add_signed(self: Self, rhs: I8Vec2) -> Self` - Returns a vector containing the wrapping addition of `self` and signed vector `rhs`.
+- `fn saturating_add_signed(self: Self, rhs: I8Vec2) -> Self` - Returns a vector containing the saturating addition of `self` and signed vector `rhs`.
+
+**Traits:** Copy, Eq, SampleUniform, Zeroable, Pod
+
+**Trait Implementations:**
+
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: Self)`
+- **BitXor**
+  - `fn bitxor(self: Self, rhs: u8) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: u32)`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: &Self)`
+- **BitOr**
+  - `fn bitor(self: Self, rhs: &Self) -> Self`
+- **Mul**
+  - `fn mul(self: Self, rhs: Self) -> Self`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: &u8)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: i32)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &u32)`
+- **Shl**
+  - `fn shl(self: Self, rhs: &u64) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: u16) -> <Self as >::Output`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, index: usize) -> & mut <Self as >::Output`
+- **Sub**
+  - `fn sub(self: Self, rhs: &Self) -> Self`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, rhs: Self)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &i32)`
+- **From**
+  - `fn from(a: [u8; 2]) -> Self`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Shl**
+  - `fn shl(self: Self, rhs: &i64) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: i16) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: u64)`
+- **TryFrom**
+  - `fn try_from(v: U16Vec2) -> Result<Self, <Self as >::Error>`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: &u8)`
+- **TryFrom**
+  - `fn try_from(v: UVec2) -> Result<Self, <Self as >::Error>`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: &Self)`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: u8)`
+- **Not**
+  - `fn not(self: Self) -> Self`
+- **BitOr**
+  - `fn bitor(self: Self, rhs: &u8) -> Self`
+- **TryFrom**
+  - `fn try_from(v: U64Vec2) -> Result<Self, <Self as >::Error>`
+- **Div**
+  - `fn div(self: Self, rhs: &u8) -> Self`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: Self) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: i64)`
+- **Add**
+  - `fn add(self: Self, rhs: u8) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: u32) -> <Self as >::Output`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, rhs: u8)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &u8)`
+- **RemAssign**
+  - `fn rem_assign(self: & mut Self, rhs: &Self)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &u8) -> Self`
+- **Rem**
+  - `fn rem(self: Self, rhs: &u8) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: i32) -> <Self as >::Output`
+- **Serialize**
+  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: Self)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &i8)`
+- **Vec2Swizzles**
+  - `fn xx(self: Self) -> Self`
+  - `fn yx(self: Self) -> Self`
+  - `fn yy(self: Self) -> Self`
+  - `fn xxx(self: Self) -> U8Vec3`
+  - `fn xxy(self: Self) -> U8Vec3`
+  - `fn xyx(self: Self) -> U8Vec3`
+  - `fn xyy(self: Self) -> U8Vec3`
+  - `fn yxx(self: Self) -> U8Vec3`
+  - `fn yxy(self: Self) -> U8Vec3`
+  - `fn yyx(self: Self) -> U8Vec3`
+  - `fn yyy(self: Self) -> U8Vec3`
+  - `fn xxxx(self: Self) -> U8Vec4`
+  - `fn xxxy(self: Self) -> U8Vec4`
+  - `fn xxyx(self: Self) -> U8Vec4`
+  - `fn xxyy(self: Self) -> U8Vec4`
+  - `fn xyxx(self: Self) -> U8Vec4`
+  - `fn xyxy(self: Self) -> U8Vec4`
+  - `fn xyyx(self: Self) -> U8Vec4`
+  - `fn xyyy(self: Self) -> U8Vec4`
+  - `fn yxxx(self: Self) -> U8Vec4`
+  - `fn yxxy(self: Self) -> U8Vec4`
+  - `fn yxyx(self: Self) -> U8Vec4`
+  - `fn yxyy(self: Self) -> U8Vec4`
+  - `fn yyxx(self: Self) -> U8Vec4`
+  - `fn yyxy(self: Self) -> U8Vec4`
+  - `fn yyyx(self: Self) -> U8Vec4`
+  - `fn yyyy(self: Self) -> U8Vec4`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: &i8) -> Self`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: u8) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: u16)`
+- **Div**
+  - `fn div(self: Self, rhs: Self) -> Self`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: &u8)`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &[u8; 2]`
+- **Sum**
+  - `fn sum<I>(iter: I) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: IVec2) -> Self`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: i16)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &u16)`
+- **Add**
+  - `fn add(self: Self, rhs: &Self) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: &u32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: IVec2) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: u8) -> <Self as >::Output`
+- **Rem**
+  - `fn rem(self: Self, rhs: Self) -> Self`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: Self)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &i16)`
+- **Shl**
+  - `fn shl(self: Self, rhs: UVec2) -> Self`
+- **From**
+  - `fn from(v: BVec2) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: &i32) -> Self`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: u8)`
+- **Shl**
+  - `fn shl(self: Self, rhs: i8) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: u32)`
+- **Shr**
+  - `fn shr(self: Self, rhs: UVec2) -> Self`
+- **BitOrAssign**
+  - `fn bitor_assign(self: & mut Self, rhs: &Self)`
+- **BitXor**
+  - `fn bitxor(self: Self, rhs: &Self) -> Self`
+- **Index**
+  - `fn index(self: &Self, index: usize) -> &<Self as >::Output`
+- **Mul**
+  - `fn mul(self: Self, rhs: u8) -> Self`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: i32)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &u64)`
+- **Debug**
+  - `fn fmt(self: &Self, fmt: & mut fmt::Formatter) -> fmt::Result`
+- **Shr**
+  - `fn shr(self: Self, rhs: &u64) -> Self`
+- **From**
+  - `fn from(t: (u8, u8)) -> Self`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: &Self)`
+- **Shr**
+  - `fn shr(self: Self, rhs: u16) -> <Self as >::Output`
+- **Sub**
+  - `fn sub(self: Self, rhs: &u8) -> Self`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: u8)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &i64)`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: Self)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &i64) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: i16) -> <Self as >::Output`
+- **BitOrAssign**
+  - `fn bitor_assign(self: & mut Self, rhs: &u8)`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: &u8)`
+- **BitXor**
+  - `fn bitxor(self: Self, rhs: &u8) -> Self`
+- **BitOr**
+  - `fn bitor(self: Self, rhs: Self) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: u8)`
+- **RemAssign**
+  - `fn rem_assign(self: & mut Self, rhs: Self)`
+- **Mul**
+  - `fn mul(self: Self, rhs: &Self) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: u64) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: i8)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &u8)`
+- **Sub**
+  - `fn sub(self: Self, rhs: Self) -> Self`
+- **RemAssign**
+  - `fn rem_assign(self: & mut Self, rhs: &u8)`
+- **Shl**
+  - `fn shl(self: Self, rhs: &u16) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Shl**
+  - `fn shl(self: Self, rhs: i64) -> <Self as >::Output`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: u8)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &i8)`
+- **TryFrom**
+  - `fn try_from(v: I16Vec2) -> Result<Self, <Self as >::Error>`
+- **Sum**
+  - `fn sum<I>(iter: I) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: &i16) -> Self`
+- **TryFrom**
+  - `fn try_from(v: IVec2) -> Result<Self, <Self as >::Error>`
+- **Product**
+  - `fn product<I>(iter: I) -> Self`
+- **BitOr**
+  - `fn bitor(self: Self, rhs: u8) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: u16)`
+- **TryFrom**
+  - `fn try_from(v: I64Vec2) -> Result<Self, <Self as >::Error>`
+- **Div**
+  - `fn div(self: Self, rhs: u8) -> Self`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: &Self) -> Self`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: &Self)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: i16)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &u32)`
+- **Add**
+  - `fn add(self: Self, rhs: &u8) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: &u32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: u8) -> <Self as >::Output`
+- **Rem**
+  - `fn rem(self: Self, rhs: u8) -> Self`
+- **BitOrAssign**
+  - `fn bitor_assign(self: & mut Self, rhs: Self)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &i32)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &i32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: i8) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: u64)`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, rhs: &Self)`
+- **Default**
+  - `fn default() -> Self`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: Self)`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: &u8) -> Self`
+- **Div**
+  - `fn div(self: Self, rhs: &Self) -> Self`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: i64)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &u64)`
+- **Shl**
+  - `fn shl(self: Self, rhs: &IVec2) -> Self`
+- **Add**
+  - `fn add(self: Self, rhs: Self) -> Self`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: &u8)`
+- **Shl**
+  - `fn shl(self: Self, rhs: u32) -> <Self as >::Output`
+- **BitOrAssign**
+  - `fn bitor_assign(self: & mut Self, rhs: u8)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &i64)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &IVec2) -> Self`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: u8)`
+- **Shl**
+  - `fn shl(self: Self, rhs: &u8) -> Self`
+- **Rem**
+  - `fn rem(self: Self, rhs: &Self) -> Self`
+- **TryFrom**
+  - `fn try_from(v: I8Vec2) -> Result<Self, <Self as >::Error>`
+- **Shl**
+  - `fn shl(self: Self, rhs: i32) -> <Self as >::Output`
+- **Shl**
+  - `fn shl(self: Self, rhs: &UVec2) -> Self`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, rhs: &u8)`
+- **Shl**
+  - `fn shl(self: Self, rhs: &i8) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: &UVec2) -> Self`
+- **BitXor**
+  - `fn bitxor(self: Self, rhs: Self) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: u8)`
+- **Deserialize**
+  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: &Self)`
+- **RemAssign**
+  - `fn rem_assign(self: & mut Self, rhs: u8)`
+- **Mul**
+  - `fn mul(self: Self, rhs: &u8) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: u64) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: i8)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &u16)`
+- **Sub**
+  - `fn sub(self: Self, rhs: u8) -> Self`
+- **AsMut**
+  - `fn as_mut(self: & mut Self) -> & mut [u8; 2]`
+- **Shr**
+  - `fn shr(self: Self, rhs: &u16) -> Self`
+- **Product**
+  - `fn product<I>(iter: I) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: i64) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &i16)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &i16) -> Self`
+
+
+
+## glam::u8::u8vec2::u8vec2
+
+*Function*
+
+Creates a 2-dimensional vector.
+
+```rust
+fn u8vec2(x: u8, y: u8) -> U8Vec2
+```
+
+
+

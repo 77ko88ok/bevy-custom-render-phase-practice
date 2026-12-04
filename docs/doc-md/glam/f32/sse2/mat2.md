@@ -1,0 +1,189 @@
+**glam > f32 > sse2 > mat2**
+
+# Module: f32::sse2::mat2
+
+## Contents
+
+**Structs**
+
+- [`Mat2`](#mat2) - A 2x2 column major matrix.
+
+**Functions**
+
+- [`mat2`](#mat2) - Creates a 2x2 matrix from two column vectors.
+
+---
+
+## glam::f32::sse2::mat2::Mat2
+
+*Struct*
+
+A 2x2 column major matrix.
+
+SIMD vector types are used for storage on supported platforms.
+
+This type is 16 byte aligned.
+
+**Tuple Struct**: `()`
+
+**Methods:**
+
+- `fn from_cols(x_axis: Vec2, y_axis: Vec2) -> Self` - Creates a 2x2 matrix from two column vectors.
+- `fn from_rows(row0: Vec2, row1: Vec2) -> Self` - Creates a 2x2 matrix from two row vectors.
+- `fn from_cols_array(m: &[f32; 4]) -> Self` - Creates a 2x2 matrix from a `[f32; 4]` array stored in column major order.
+- `fn to_cols_array(self: &Self) -> [f32; 4]` - Creates a `[f32; 4]` array storing data in column major order.
+- `fn from_cols_array_2d(m: &[[f32; 2]; 2]) -> Self` - Creates a 2x2 matrix from a `[[f32; 2]; 2]` 2D array stored in column major order.
+- `fn to_cols_array_2d(self: &Self) -> [[f32; 2]; 2]` - Creates a `[[f32; 2]; 2]` 2D array storing data in column major order.
+- `fn from_rows_array(m: &[f32; 4]) -> Self` - Creates a 2x2 matrix from a `[f32; 4]` array stored in row major order.
+- `fn to_rows_array(self: &Self) -> [f32; 4]` - Creates a `[f32; 4]` array storing data in row major order.
+- `fn from_diagonal(diagonal: Vec2) -> Self` - Creates a 2x2 matrix with its diagonal set to `diagonal` and all other entries set to 0.
+- `fn from_scale_angle(scale: Vec2, angle: f32) -> Self` - Creates a 2x2 matrix containing the combining non-uniform `scale` and rotation of
+- `fn from_angle(angle: f32) -> Self` - Creates a 2x2 matrix containing a rotation of `angle` (in radians).
+- `fn from_mat3(m: Mat3) -> Self` - Creates a 2x2 matrix from a 3x3 matrix, discarding the 2nd row and column.
+- `fn from_mat3_minor(m: Mat3, i: usize, j: usize) -> Self` - Creates a 2x2 matrix from the minor of the given 3x3 matrix, discarding the `i`th column
+- `fn from_mat3a(m: Mat3A) -> Self` - Creates a 2x2 matrix from a 3x3 matrix, discarding the 2nd row and column.
+- `fn from_mat3a_minor(m: Mat3A, i: usize, j: usize) -> Self` - Creates a 2x2 matrix from the minor of the given 3x3 matrix, discarding the `i`th column
+- `fn from_cols_slice(slice: &[f32]) -> Self` - Creates a 2x2 matrix from the first 4 values in `slice`.
+- `fn write_cols_to_slice(self: &Self, slice: & mut [f32])` - Writes the columns of `self` to the first 4 elements in `slice`.
+- `fn from_rows_slice(slice: &[f32]) -> Self` - Creates a 2x2 matrix from the first 4 values in `slice`, stored in row
+- `fn col(self: &Self, index: usize) -> Vec2` - Returns the matrix column for the given `index`.
+- `fn col_mut(self: & mut Self, index: usize) -> & mut Vec2` - Returns a mutable reference to the matrix column for the given `index`.
+- `fn row(self: &Self, index: usize) -> Vec2` - Returns the matrix row for the given `index`.
+- `fn set_row(self: & mut Self, index: usize, row: Vec2)` - Sets the matrix row for the given `index`.
+- `fn is_finite(self: &Self) -> bool` - Returns `true` if, and only if, all elements are finite.
+- `fn is_nan(self: &Self) -> bool` - Returns `true` if any elements are `NaN`.
+- `fn transpose(self: &Self) -> Self` - Returns the transpose of `self`.
+- `fn diagonal(self: &Self) -> Vec2` - Returns the diagonal of `self`.
+- `fn determinant(self: &Self) -> f32` - Returns the determinant of `self`.
+- `fn inverse(self: &Self) -> Self` - Returns the inverse of `self`.
+- `fn try_inverse(self: &Self) -> Option<Self>` - Returns the inverse of `self` or `None` if the matrix is not invertible, or if
+- `fn inverse_or_zero(self: &Self) -> Self` - Returns the inverse of `self` or `Mat2::ZERO` if the matrix is not
+- `fn mul_vec2(self: &Self, rhs: Vec2) -> Vec2` - Transforms a 2D vector.
+- `fn mul_transpose_vec2(self: &Self, rhs: Vec2) -> Vec2` - Transforms a 2D vector by the transpose of `self`.
+- `fn mul_mat2(self: &Self, rhs: &Self) -> Self` - Multiplies two 2x2 matrices.
+- `fn add_mat2(self: &Self, rhs: &Self) -> Self` - Adds two 2x2 matrices.
+- `fn sub_mat2(self: &Self, rhs: &Self) -> Self` - Subtracts two 2x2 matrices.
+- `fn mul_scalar(self: &Self, rhs: f32) -> Self` - Multiplies a 2x2 matrix by a scalar.
+- `fn mul_diagonal_scale(self: &Self, scale: Vec2) -> Self` - Multiply `self` by a scaling vector `scale`.
+- `fn div_scalar(self: &Self, rhs: f32) -> Self` - Divides a 2x2 matrix by a scalar.
+- `fn recip(self: &Self) -> Self` - Returns a matrix containing the reciprocal `1.0/n` of each element of `self`.
+- `fn abs_diff_eq(self: &Self, rhs: Self, max_abs_diff: f32) -> bool` - Returns true if the absolute difference of all elements between `self` and `rhs`
+- `fn abs(self: &Self) -> Self` - Takes the absolute value of each element in `self`
+- `fn as_dmat2(self: &Self) -> DMat2`
+
+**Traits:** ShaderType, Copy, Zeroable, Pod, ShaderSize
+
+**Trait Implementations:**
+
+- **Neg**
+  - `fn neg(self: Self) -> <Self as >::Output`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: f32)`
+- **Mul**
+  - `fn mul(self: Self, rhs: Self) -> Self`
+- **Sum**
+  - `fn sum<I>(iter: I) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, rhs: &Self) -> bool`
+- **Debug**
+  - `fn fmt(self: &Self, fmt: & mut fmt::Formatter) -> fmt::Result`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: &Self)`
+- **Sub**
+  - `fn sub(self: Self, rhs: &Self) -> Self`
+- **Mul**
+  - `fn mul(self: Self, rhs: &Vec2) -> Vec2`
+- **AbsDiffEq**
+  - `fn default_epsilon() -> <Self as >::Epsilon`
+  - `fn abs_diff_eq(self: &Self, other: &Self, epsilon: <Self as >::Epsilon) -> bool`
+- **UlpsEq**
+  - `fn default_max_ulps() -> u32`
+  - `fn ulps_eq(self: &Self, other: &Self, epsilon: <Self as >::Epsilon, max_ulps: u32) -> bool`
+- **Deserialize**
+  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: Self)`
+- **FromMatrixParts**
+  - `fn from_parts(parts: [[f32; 2]; 2]) -> Self`
+- **ReadFrom**
+  - `fn read_from<B>(self: & mut Self, reader: & mut $crate::private::Reader<B>)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Add**
+  - `fn add(self: Self, rhs: Self) -> Self`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: &f32)`
+- **Div**
+  - `fn div(self: Self, rhs: &f32) -> Self`
+- **Sum**
+  - `fn sum<I>(iter: I) -> Self`
+- **Product**
+  - `fn product<I>(iter: I) -> Self`
+- **AsMut**
+  - `fn as_mut(self: & mut Self) -> & mut [f32; 4]`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **Mul**
+  - `fn mul(self: Self, rhs: f32) -> Self`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: Self)`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: &Self)`
+- **Mul**
+  - `fn mul(self: Self, rhs: &Self) -> Self`
+- **Serialize**
+  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
+- **AsMutMatrixParts**
+  - `fn as_mut_parts(self: & mut Self) -> & mut [[f32; 2]; 2]`
+- **WriteInto**
+  - `fn write_into<B>(self: &Self, writer: & mut $crate::private::Writer<B>)`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: f32)`
+- **Sub**
+  - `fn sub(self: Self, rhs: Self) -> Self`
+- **Mul**
+  - `fn mul(self: Self, rhs: Vec2) -> <Self as >::Output`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: &f32)`
+- **RelativeEq**
+  - `fn default_max_relative() -> <Self as >::Epsilon`
+  - `fn relative_eq(self: &Self, other: &Self, epsilon: <Self as >::Epsilon, max_relative: <Self as >::Epsilon) -> bool`
+- **Product**
+  - `fn product<I>(iter: I) -> Self`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &[f32; 4]`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Default**
+  - `fn default() -> Self`
+- **Add**
+  - `fn add(self: Self, rhs: &Self) -> Self`
+- **Div**
+  - `fn div(self: Self, rhs: f32) -> Self`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: Self)`
+- **AsRefMatrixParts**
+  - `fn as_ref_parts(self: &Self) -> &[[f32; 2]; 2]`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: &Self)`
+- **CreateFrom**
+  - `fn create_from<B>(reader: & mut $crate::private::Reader<B>) -> Self`
+- **Mul**
+  - `fn mul(self: Self, rhs: &f32) -> Self`
+
+
+
+## glam::f32::sse2::mat2::mat2
+
+*Function*
+
+Creates a 2x2 matrix from two column vectors.
+
+```rust
+fn mat2(x_axis: crate::Vec2, y_axis: crate::Vec2) -> Mat2
+```
+
+
+

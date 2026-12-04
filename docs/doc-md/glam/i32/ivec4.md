@@ -1,0 +1,840 @@
+**glam > i32 > ivec4**
+
+# Module: i32::ivec4
+
+## Contents
+
+**Structs**
+
+- [`IVec4`](#ivec4) - A 4-dimensional vector.
+
+**Functions**
+
+- [`ivec4`](#ivec4) - Creates a 4-dimensional vector.
+
+---
+
+## glam::i32::ivec4::IVec4
+
+*Struct*
+
+A 4-dimensional vector.
+
+**Fields:**
+- `x: i32`
+- `y: i32`
+- `z: i32`
+- `w: i32`
+
+**Methods:**
+
+- `fn new(x: i32, y: i32, z: i32, w: i32) -> Self` - Creates a new vector.
+- `fn splat(v: i32) -> Self` - Creates a vector with all elements set to `v`.
+- `fn map<F>(self: Self, f: F) -> Self` - Returns a vector containing each element of `self` modified by a mapping function `f`.
+- `fn select(mask: BVec4, if_true: Self, if_false: Self) -> Self` - Creates a vector from the elements in `if_true` and `if_false`, selecting which to use
+- `fn from_array(a: [i32; 4]) -> Self` - Creates a new vector from an array.
+- `fn to_array(self: &Self) -> [i32; 4]` - Converts `self` to `[x, y, z, w]`
+- `fn from_slice(slice: &[i32]) -> Self` - Creates a vector from the first 4 values in `slice`.
+- `fn write_to_slice(self: Self, slice: & mut [i32])` - Writes the elements of `self` to the first 4 elements in `slice`.
+- `fn truncate(self: Self) -> IVec3` - Creates a 3D vector from the `x`, `y` and `z` elements of `self`, discarding `w`.
+- `fn with_x(self: Self, x: i32) -> Self` - Creates a 4D vector from `self` with the given value of `x`.
+- `fn with_y(self: Self, y: i32) -> Self` - Creates a 4D vector from `self` with the given value of `y`.
+- `fn with_z(self: Self, z: i32) -> Self` - Creates a 4D vector from `self` with the given value of `z`.
+- `fn with_w(self: Self, w: i32) -> Self` - Creates a 4D vector from `self` with the given value of `w`.
+- `fn dot(self: Self, rhs: Self) -> i32` - Computes the dot product of `self` and `rhs`.
+- `fn dot_into_vec(self: Self, rhs: Self) -> Self` - Returns a vector where every component is the dot product of `self` and `rhs`.
+- `fn min(self: Self, rhs: Self) -> Self` - Returns a vector containing the minimum values for each element of `self` and `rhs`.
+- `fn max(self: Self, rhs: Self) -> Self` - Returns a vector containing the maximum values for each element of `self` and `rhs`.
+- `fn clamp(self: Self, min: Self, max: Self) -> Self` - Component-wise clamping of values, similar to [`i32::clamp`].
+- `fn min_element(self: Self) -> i32` - Returns the horizontal minimum of `self`.
+- `fn max_element(self: Self) -> i32` - Returns the horizontal maximum of `self`.
+- `fn min_position(self: Self) -> usize` - Returns the index of the first minimum element of `self`.
+- `fn max_position(self: Self) -> usize` - Returns the index of the first maximum element of `self`.
+- `fn element_sum(self: Self) -> i32` - Returns the sum of all elements of `self`.
+- `fn element_product(self: Self) -> i32` - Returns the product of all elements of `self`.
+- `fn cmpeq(self: Self, rhs: Self) -> BVec4` - Returns a vector mask containing the result of a `==` comparison for each element of
+- `fn cmpne(self: Self, rhs: Self) -> BVec4` - Returns a vector mask containing the result of a `!=` comparison for each element of
+- `fn cmpge(self: Self, rhs: Self) -> BVec4` - Returns a vector mask containing the result of a `>=` comparison for each element of
+- `fn cmpgt(self: Self, rhs: Self) -> BVec4` - Returns a vector mask containing the result of a `>` comparison for each element of
+- `fn cmple(self: Self, rhs: Self) -> BVec4` - Returns a vector mask containing the result of a `<=` comparison for each element of
+- `fn cmplt(self: Self, rhs: Self) -> BVec4` - Returns a vector mask containing the result of a `<` comparison for each element of
+- `fn abs(self: Self) -> Self` - Returns a vector containing the absolute value of each element of `self`.
+- `fn signum(self: Self) -> Self` - Returns a vector with elements representing the sign of `self`.
+- `fn is_negative_bitmask(self: Self) -> u32` - Returns a bitmask with the lowest 4 bits set to the sign bits from the elements of `self`.
+- `fn is_negative_mask(self: Self) -> BVec4` - Returns a mask indicating which components are negative.
+- `fn length_squared(self: Self) -> i32` - Computes the squared length of `self`.
+- `fn distance_squared(self: Self, rhs: Self) -> i32` - Compute the squared euclidean distance between two points in space.
+- `fn div_euclid(self: Self, rhs: Self) -> Self` - Returns the element-wise quotient of [Euclidean division] of `self` by `rhs`.
+- `fn rem_euclid(self: Self, rhs: Self) -> Self` - Returns the element-wise remainder of [Euclidean division] of `self` by `rhs`.
+- `fn manhattan_distance(self: Self, rhs: Self) -> u32` - Computes the [manhattan distance] between two points.
+- `fn checked_manhattan_distance(self: Self, rhs: Self) -> Option<u32>` - Computes the [manhattan distance] between two points.
+- `fn chebyshev_distance(self: Self, rhs: Self) -> u32` - Computes the [chebyshev distance] between two points.
+- `fn as_vec4(self: Self) -> crate::Vec4` - Casts all elements of `self` to `f32`.
+- `fn as_dvec4(self: Self) -> crate::DVec4` - Casts all elements of `self` to `f64`.
+- `fn as_i8vec4(self: Self) -> crate::I8Vec4` - Casts all elements of `self` to `i8`.
+- `fn as_u8vec4(self: Self) -> crate::U8Vec4` - Casts all elements of `self` to `u8`.
+- `fn as_i16vec4(self: Self) -> crate::I16Vec4` - Casts all elements of `self` to `i16`.
+- `fn as_u16vec4(self: Self) -> crate::U16Vec4` - Casts all elements of `self` to `u16`.
+- `fn as_uvec4(self: Self) -> crate::UVec4` - Casts all elements of `self` to `u32`.
+- `fn as_i64vec4(self: Self) -> crate::I64Vec4` - Casts all elements of `self` to `i64`.
+- `fn as_u64vec4(self: Self) -> crate::U64Vec4` - Casts all elements of `self` to `u64`.
+- `fn checked_add(self: Self, rhs: Self) -> Option<Self>` - Returns a vector containing the wrapping addition of `self` and `rhs`.
+- `fn checked_sub(self: Self, rhs: Self) -> Option<Self>` - Returns a vector containing the wrapping subtraction of `self` and `rhs`.
+- `fn checked_mul(self: Self, rhs: Self) -> Option<Self>` - Returns a vector containing the wrapping multiplication of `self` and `rhs`.
+- `fn checked_div(self: Self, rhs: Self) -> Option<Self>` - Returns a vector containing the wrapping division of `self` and `rhs`.
+- `fn wrapping_add(self: Self, rhs: Self) -> Self` - Returns a vector containing the wrapping addition of `self` and `rhs`.
+- `fn wrapping_sub(self: Self, rhs: Self) -> Self` - Returns a vector containing the wrapping subtraction of `self` and `rhs`.
+- `fn wrapping_mul(self: Self, rhs: Self) -> Self` - Returns a vector containing the wrapping multiplication of `self` and `rhs`.
+- `fn wrapping_div(self: Self, rhs: Self) -> Self` - Returns a vector containing the wrapping division of `self` and `rhs`.
+- `fn saturating_add(self: Self, rhs: Self) -> Self` - Returns a vector containing the saturating addition of `self` and `rhs`.
+- `fn saturating_sub(self: Self, rhs: Self) -> Self` - Returns a vector containing the saturating subtraction of `self` and `rhs`.
+- `fn saturating_mul(self: Self, rhs: Self) -> Self` - Returns a vector containing the saturating multiplication of `self` and `rhs`.
+- `fn saturating_div(self: Self, rhs: Self) -> Self` - Returns a vector containing the saturating division of `self` and `rhs`.
+- `fn checked_add_unsigned(self: Self, rhs: UVec4) -> Option<Self>` - Returns a vector containing the wrapping addition of `self` and unsigned vector `rhs`.
+- `fn checked_sub_unsigned(self: Self, rhs: UVec4) -> Option<Self>` - Returns a vector containing the wrapping subtraction of `self` and unsigned vector `rhs`.
+- `fn wrapping_add_unsigned(self: Self, rhs: UVec4) -> Self` - Returns a vector containing the wrapping addition of `self` and unsigned vector `rhs`.
+- `fn wrapping_sub_unsigned(self: Self, rhs: UVec4) -> Self` - Returns a vector containing the wrapping subtraction of `self` and unsigned vector `rhs`.
+- `fn saturating_add_unsigned(self: Self, rhs: UVec4) -> Self`
+- `fn saturating_sub_unsigned(self: Self, rhs: UVec4) -> Self` - Returns a vector containing the saturating subtraction of `self` and unsigned vector `rhs`.
+
+**Traits:** Copy, Eq, Zeroable, Pod, SampleUniform, ShaderSize, ShaderType
+
+**Trait Implementations:**
+
+- **Shl**
+  - `fn shl(self: Self, rhs: &u64) -> Self`
+- **Sub**
+  - `fn sub(self: Self, rhs: &Self) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: u16) -> <Self as >::Output`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, index: usize) -> & mut <Self as >::Output`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, rhs: Self)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &i32)`
+- **From**
+  - `fn from(a: [i32; 4]) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: &i64) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: i16) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: u64)`
+- **From**
+  - `fn from((v, z, w): (IVec2, i32, i32)) -> Self`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: &Self)`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: i32)`
+- **Neg**
+  - `fn neg(self: Self) -> Self`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: &i32)`
+- **Div**
+  - `fn div(self: Self, rhs: &i32) -> Self`
+- **Not**
+  - `fn not(self: Self) -> Self`
+- **BitOr**
+  - `fn bitor(self: Self, rhs: &i32) -> Self`
+- **From**
+  - `fn from(v: U8Vec4) -> Self`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: Self) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: i64)`
+- **Add**
+  - `fn add(self: Self, rhs: i32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: u32) -> <Self as >::Output`
+- **Deserialize**
+  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
+- **RemAssign**
+  - `fn rem_assign(self: & mut Self, rhs: &Self)`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, rhs: i32)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &u8)`
+- **FromVectorParts**
+  - `fn from_parts(parts: [i32; 4]) -> Self`
+- **Rem**
+  - `fn rem(self: Self, rhs: &i32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: &u8) -> Self`
+- **ReadFrom**
+  - `fn read_from<B>(self: & mut Self, reader: & mut $crate::private::Reader<B>)`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: Self)`
+- **Shr**
+  - `fn shr(self: Self, rhs: i32) -> <Self as >::Output`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &i8)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &i8) -> Self`
+- **From**
+  - `fn from(v: I16Vec4) -> Self`
+- **Div**
+  - `fn div(self: Self, rhs: Self) -> Self`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: &i32)`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &[i32; 4]`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: i32) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: u16)`
+- **Sum**
+  - `fn sum<I>(iter: I) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: Self) -> Self`
+- **TryFrom**
+  - `fn try_from(v: UVec4) -> Result<Self, <Self as >::Error>`
+- **Add**
+  - `fn add(self: Self, rhs: &Self) -> Self`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: i16)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &u16)`
+- **TryFrom**
+  - `fn try_from(v: U64Vec4) -> Result<Self, <Self as >::Error>`
+- **Shl**
+  - `fn shl(self: Self, rhs: &u32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: Self) -> Self`
+- **Rem**
+  - `fn rem(self: Self, rhs: Self) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: u8) -> <Self as >::Output`
+- **From**
+  - `fn from(v: U16Vec4) -> Self`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: Self)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &i16)`
+- **Shl**
+  - `fn shl(self: Self, rhs: UVec4) -> Self`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: i32)`
+- **Shl**
+  - `fn shl(self: Self, rhs: &i32) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: i8) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: u32)`
+- **Shr**
+  - `fn shr(self: Self, rhs: UVec4) -> Self`
+- **BitOrAssign**
+  - `fn bitor_assign(self: & mut Self, rhs: &Self)`
+- **Mul**
+  - `fn mul(self: Self, rhs: i32) -> Self`
+- **BitXor**
+  - `fn bitxor(self: Self, rhs: &Self) -> Self`
+- **Index**
+  - `fn index(self: &Self, index: usize) -> &<Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: i32)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &u64)`
+- **Debug**
+  - `fn fmt(self: &Self, fmt: & mut fmt::Formatter) -> fmt::Result`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: &Self)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &u64) -> Self`
+- **From**
+  - `fn from(t: (i32, i32, i32, i32)) -> Self`
+- **From**
+  - `fn from(v: BVec4A) -> Self`
+- **Sub**
+  - `fn sub(self: Self, rhs: &i32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: u16) -> <Self as >::Output`
+- **From**
+  - `fn from((x, v): (i32, IVec3)) -> Self`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: Self)`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: i32)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &i64)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &i64) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: i16) -> <Self as >::Output`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: &i32)`
+- **BitOrAssign**
+  - `fn bitor_assign(self: & mut Self, rhs: &i32)`
+- **BitXor**
+  - `fn bitxor(self: Self, rhs: &i32) -> Self`
+- **Serialize**
+  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
+- **RemAssign**
+  - `fn rem_assign(self: & mut Self, rhs: Self)`
+- **BitOr**
+  - `fn bitor(self: Self, rhs: Self) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: u8)`
+- **AsMutVectorParts**
+  - `fn as_mut_parts(self: & mut Self) -> & mut [i32; 4]`
+- **Mul**
+  - `fn mul(self: Self, rhs: &Self) -> Self`
+- **WriteInto**
+  - `fn write_into<B>(self: &Self, writer: & mut $crate::private::Writer<B>)`
+- **Shl**
+  - `fn shl(self: Self, rhs: u64) -> <Self as >::Output`
+- **Sub**
+  - `fn sub(self: Self, rhs: Self) -> Self`
+- **RemAssign**
+  - `fn rem_assign(self: & mut Self, rhs: &i32)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: i8)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &u8)`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Shl**
+  - `fn shl(self: Self, rhs: &u16) -> Self`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: i32)`
+- **Shl**
+  - `fn shl(self: Self, rhs: i64) -> <Self as >::Output`
+- **Sum**
+  - `fn sum<I>(iter: I) -> Self`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &i8)`
+- **Product**
+  - `fn product<I>(iter: I) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: &i16) -> Self`
+- **From**
+  - `fn from(v: BVec4) -> Self`
+- **Div**
+  - `fn div(self: Self, rhs: i32) -> Self`
+- **BitOr**
+  - `fn bitor(self: Self, rhs: i32) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: u16)`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: &Self)`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: &Self) -> Self`
+- **Add**
+  - `fn add(self: Self, rhs: &i32) -> Self`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: i16)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &u32)`
+- **Vec4Swizzles**
+  - `fn xx(self: Self) -> IVec2`
+  - `fn xy(self: Self) -> IVec2`
+  - `fn with_xy(self: Self, rhs: IVec2) -> Self`
+  - `fn xz(self: Self) -> IVec2`
+  - `fn with_xz(self: Self, rhs: IVec2) -> Self`
+  - `fn xw(self: Self) -> IVec2`
+  - `fn with_xw(self: Self, rhs: IVec2) -> Self`
+  - `fn yx(self: Self) -> IVec2`
+  - `fn with_yx(self: Self, rhs: IVec2) -> Self`
+  - `fn yy(self: Self) -> IVec2`
+  - `fn yz(self: Self) -> IVec2`
+  - `fn with_yz(self: Self, rhs: IVec2) -> Self`
+  - `fn yw(self: Self) -> IVec2`
+  - `fn with_yw(self: Self, rhs: IVec2) -> Self`
+  - `fn zx(self: Self) -> IVec2`
+  - `fn with_zx(self: Self, rhs: IVec2) -> Self`
+  - `fn zy(self: Self) -> IVec2`
+  - `fn with_zy(self: Self, rhs: IVec2) -> Self`
+  - `fn zz(self: Self) -> IVec2`
+  - `fn zw(self: Self) -> IVec2`
+  - `fn with_zw(self: Self, rhs: IVec2) -> Self`
+  - `fn wx(self: Self) -> IVec2`
+  - `fn with_wx(self: Self, rhs: IVec2) -> Self`
+  - `fn wy(self: Self) -> IVec2`
+  - `fn with_wy(self: Self, rhs: IVec2) -> Self`
+  - `fn wz(self: Self) -> IVec2`
+  - `fn with_wz(self: Self, rhs: IVec2) -> Self`
+  - `fn ww(self: Self) -> IVec2`
+  - `fn xxx(self: Self) -> IVec3`
+  - `fn xxy(self: Self) -> IVec3`
+  - `fn xxz(self: Self) -> IVec3`
+  - `fn xxw(self: Self) -> IVec3`
+  - `fn xyx(self: Self) -> IVec3`
+  - `fn xyy(self: Self) -> IVec3`
+  - `fn xyz(self: Self) -> IVec3`
+  - `fn with_xyz(self: Self, rhs: IVec3) -> Self`
+  - `fn xyw(self: Self) -> IVec3`
+  - `fn with_xyw(self: Self, rhs: IVec3) -> Self`
+  - `fn xzx(self: Self) -> IVec3`
+  - `fn xzy(self: Self) -> IVec3`
+  - `fn with_xzy(self: Self, rhs: IVec3) -> Self`
+  - `fn xzz(self: Self) -> IVec3`
+  - `fn xzw(self: Self) -> IVec3`
+  - `fn with_xzw(self: Self, rhs: IVec3) -> Self`
+  - `fn xwx(self: Self) -> IVec3`
+  - `fn xwy(self: Self) -> IVec3`
+  - `fn with_xwy(self: Self, rhs: IVec3) -> Self`
+  - `fn xwz(self: Self) -> IVec3`
+  - `fn with_xwz(self: Self, rhs: IVec3) -> Self`
+  - `fn xww(self: Self) -> IVec3`
+  - `fn yxx(self: Self) -> IVec3`
+  - `fn yxy(self: Self) -> IVec3`
+  - `fn yxz(self: Self) -> IVec3`
+  - `fn with_yxz(self: Self, rhs: IVec3) -> Self`
+  - `fn yxw(self: Self) -> IVec3`
+  - `fn with_yxw(self: Self, rhs: IVec3) -> Self`
+  - `fn yyx(self: Self) -> IVec3`
+  - `fn yyy(self: Self) -> IVec3`
+  - `fn yyz(self: Self) -> IVec3`
+  - `fn yyw(self: Self) -> IVec3`
+  - `fn yzx(self: Self) -> IVec3`
+  - `fn with_yzx(self: Self, rhs: IVec3) -> Self`
+  - `fn yzy(self: Self) -> IVec3`
+  - `fn yzz(self: Self) -> IVec3`
+  - `fn yzw(self: Self) -> IVec3`
+  - `fn with_yzw(self: Self, rhs: IVec3) -> Self`
+  - `fn ywx(self: Self) -> IVec3`
+  - `fn with_ywx(self: Self, rhs: IVec3) -> Self`
+  - `fn ywy(self: Self) -> IVec3`
+  - `fn ywz(self: Self) -> IVec3`
+  - `fn with_ywz(self: Self, rhs: IVec3) -> Self`
+  - `fn yww(self: Self) -> IVec3`
+  - `fn zxx(self: Self) -> IVec3`
+  - `fn zxy(self: Self) -> IVec3`
+  - `fn with_zxy(self: Self, rhs: IVec3) -> Self`
+  - `fn zxz(self: Self) -> IVec3`
+  - `fn zxw(self: Self) -> IVec3`
+  - `fn with_zxw(self: Self, rhs: IVec3) -> Self`
+  - `fn zyx(self: Self) -> IVec3`
+  - `fn with_zyx(self: Self, rhs: IVec3) -> Self`
+  - `fn zyy(self: Self) -> IVec3`
+  - `fn zyz(self: Self) -> IVec3`
+  - `fn zyw(self: Self) -> IVec3`
+  - `fn with_zyw(self: Self, rhs: IVec3) -> Self`
+  - `fn zzx(self: Self) -> IVec3`
+  - `fn zzy(self: Self) -> IVec3`
+  - `fn zzz(self: Self) -> IVec3`
+  - `fn zzw(self: Self) -> IVec3`
+  - `fn zwx(self: Self) -> IVec3`
+  - `fn with_zwx(self: Self, rhs: IVec3) -> Self`
+  - `fn zwy(self: Self) -> IVec3`
+  - `fn with_zwy(self: Self, rhs: IVec3) -> Self`
+  - `fn zwz(self: Self) -> IVec3`
+  - `fn zww(self: Self) -> IVec3`
+  - `fn wxx(self: Self) -> IVec3`
+  - `fn wxy(self: Self) -> IVec3`
+  - `fn with_wxy(self: Self, rhs: IVec3) -> Self`
+  - `fn wxz(self: Self) -> IVec3`
+  - `fn with_wxz(self: Self, rhs: IVec3) -> Self`
+  - `fn wxw(self: Self) -> IVec3`
+  - `fn wyx(self: Self) -> IVec3`
+  - `fn with_wyx(self: Self, rhs: IVec3) -> Self`
+  - `fn wyy(self: Self) -> IVec3`
+  - `fn wyz(self: Self) -> IVec3`
+  - `fn with_wyz(self: Self, rhs: IVec3) -> Self`
+  - `fn wyw(self: Self) -> IVec3`
+  - `fn wzx(self: Self) -> IVec3`
+  - `fn with_wzx(self: Self, rhs: IVec3) -> Self`
+  - `fn wzy(self: Self) -> IVec3`
+  - `fn with_wzy(self: Self, rhs: IVec3) -> Self`
+  - `fn wzz(self: Self) -> IVec3`
+  - `fn wzw(self: Self) -> IVec3`
+  - `fn wwx(self: Self) -> IVec3`
+  - `fn wwy(self: Self) -> IVec3`
+  - `fn wwz(self: Self) -> IVec3`
+  - `fn www(self: Self) -> IVec3`
+  - `fn xxxx(self: Self) -> Self`
+  - `fn xxxy(self: Self) -> Self`
+  - `fn xxxz(self: Self) -> Self`
+  - `fn xxxw(self: Self) -> Self`
+  - `fn xxyx(self: Self) -> Self`
+  - `fn xxyy(self: Self) -> Self`
+  - `fn xxyz(self: Self) -> Self`
+  - `fn xxyw(self: Self) -> Self`
+  - `fn xxzx(self: Self) -> Self`
+  - `fn xxzy(self: Self) -> Self`
+  - `fn xxzz(self: Self) -> Self`
+  - `fn xxzw(self: Self) -> Self`
+  - `fn xxwx(self: Self) -> Self`
+  - `fn xxwy(self: Self) -> Self`
+  - `fn xxwz(self: Self) -> Self`
+  - `fn xxww(self: Self) -> Self`
+  - `fn xyxx(self: Self) -> Self`
+  - `fn xyxy(self: Self) -> Self`
+  - `fn xyxz(self: Self) -> Self`
+  - `fn xyxw(self: Self) -> Self`
+  - `fn xyyx(self: Self) -> Self`
+  - `fn xyyy(self: Self) -> Self`
+  - `fn xyyz(self: Self) -> Self`
+  - `fn xyyw(self: Self) -> Self`
+  - `fn xyzx(self: Self) -> Self`
+  - `fn xyzy(self: Self) -> Self`
+  - `fn xyzz(self: Self) -> Self`
+  - `fn xywx(self: Self) -> Self`
+  - `fn xywy(self: Self) -> Self`
+  - `fn xywz(self: Self) -> Self`
+  - `fn xyww(self: Self) -> Self`
+  - `fn xzxx(self: Self) -> Self`
+  - `fn xzxy(self: Self) -> Self`
+  - `fn xzxz(self: Self) -> Self`
+  - `fn xzxw(self: Self) -> Self`
+  - `fn xzyx(self: Self) -> Self`
+  - `fn xzyy(self: Self) -> Self`
+  - `fn xzyz(self: Self) -> Self`
+  - `fn xzyw(self: Self) -> Self`
+  - `fn xzzx(self: Self) -> Self`
+  - `fn xzzy(self: Self) -> Self`
+  - `fn xzzz(self: Self) -> Self`
+  - `fn xzzw(self: Self) -> Self`
+  - `fn xzwx(self: Self) -> Self`
+  - `fn xzwy(self: Self) -> Self`
+  - `fn xzwz(self: Self) -> Self`
+  - `fn xzww(self: Self) -> Self`
+  - `fn xwxx(self: Self) -> Self`
+  - `fn xwxy(self: Self) -> Self`
+  - `fn xwxz(self: Self) -> Self`
+  - `fn xwxw(self: Self) -> Self`
+  - `fn xwyx(self: Self) -> Self`
+  - `fn xwyy(self: Self) -> Self`
+  - `fn xwyz(self: Self) -> Self`
+  - `fn xwyw(self: Self) -> Self`
+  - `fn xwzx(self: Self) -> Self`
+  - `fn xwzy(self: Self) -> Self`
+  - `fn xwzz(self: Self) -> Self`
+  - `fn xwzw(self: Self) -> Self`
+  - `fn xwwx(self: Self) -> Self`
+  - `fn xwwy(self: Self) -> Self`
+  - `fn xwwz(self: Self) -> Self`
+  - `fn xwww(self: Self) -> Self`
+  - `fn yxxx(self: Self) -> Self`
+  - `fn yxxy(self: Self) -> Self`
+  - `fn yxxz(self: Self) -> Self`
+  - `fn yxxw(self: Self) -> Self`
+  - `fn yxyx(self: Self) -> Self`
+  - `fn yxyy(self: Self) -> Self`
+  - `fn yxyz(self: Self) -> Self`
+  - `fn yxyw(self: Self) -> Self`
+  - `fn yxzx(self: Self) -> Self`
+  - `fn yxzy(self: Self) -> Self`
+  - `fn yxzz(self: Self) -> Self`
+  - `fn yxzw(self: Self) -> Self`
+  - `fn yxwx(self: Self) -> Self`
+  - `fn yxwy(self: Self) -> Self`
+  - `fn yxwz(self: Self) -> Self`
+  - `fn yxww(self: Self) -> Self`
+  - `fn yyxx(self: Self) -> Self`
+  - `fn yyxy(self: Self) -> Self`
+  - `fn yyxz(self: Self) -> Self`
+  - `fn yyxw(self: Self) -> Self`
+  - `fn yyyx(self: Self) -> Self`
+  - `fn yyyy(self: Self) -> Self`
+  - `fn yyyz(self: Self) -> Self`
+  - `fn yyyw(self: Self) -> Self`
+  - `fn yyzx(self: Self) -> Self`
+  - `fn yyzy(self: Self) -> Self`
+  - `fn yyzz(self: Self) -> Self`
+  - `fn yyzw(self: Self) -> Self`
+  - `fn yywx(self: Self) -> Self`
+  - `fn yywy(self: Self) -> Self`
+  - `fn yywz(self: Self) -> Self`
+  - `fn yyww(self: Self) -> Self`
+  - `fn yzxx(self: Self) -> Self`
+  - `fn yzxy(self: Self) -> Self`
+  - `fn yzxz(self: Self) -> Self`
+  - `fn yzxw(self: Self) -> Self`
+  - `fn yzyx(self: Self) -> Self`
+  - `fn yzyy(self: Self) -> Self`
+  - `fn yzyz(self: Self) -> Self`
+  - `fn yzyw(self: Self) -> Self`
+  - `fn yzzx(self: Self) -> Self`
+  - `fn yzzy(self: Self) -> Self`
+  - `fn yzzz(self: Self) -> Self`
+  - `fn yzzw(self: Self) -> Self`
+  - `fn yzwx(self: Self) -> Self`
+  - `fn yzwy(self: Self) -> Self`
+  - `fn yzwz(self: Self) -> Self`
+  - `fn yzww(self: Self) -> Self`
+  - `fn ywxx(self: Self) -> Self`
+  - `fn ywxy(self: Self) -> Self`
+  - `fn ywxz(self: Self) -> Self`
+  - `fn ywxw(self: Self) -> Self`
+  - `fn ywyx(self: Self) -> Self`
+  - `fn ywyy(self: Self) -> Self`
+  - `fn ywyz(self: Self) -> Self`
+  - `fn ywyw(self: Self) -> Self`
+  - `fn ywzx(self: Self) -> Self`
+  - `fn ywzy(self: Self) -> Self`
+  - `fn ywzz(self: Self) -> Self`
+  - `fn ywzw(self: Self) -> Self`
+  - `fn ywwx(self: Self) -> Self`
+  - `fn ywwy(self: Self) -> Self`
+  - `fn ywwz(self: Self) -> Self`
+  - `fn ywww(self: Self) -> Self`
+  - `fn zxxx(self: Self) -> Self`
+  - `fn zxxy(self: Self) -> Self`
+  - `fn zxxz(self: Self) -> Self`
+  - `fn zxxw(self: Self) -> Self`
+  - `fn zxyx(self: Self) -> Self`
+  - `fn zxyy(self: Self) -> Self`
+  - `fn zxyz(self: Self) -> Self`
+  - `fn zxyw(self: Self) -> Self`
+  - `fn zxzx(self: Self) -> Self`
+  - `fn zxzy(self: Self) -> Self`
+  - `fn zxzz(self: Self) -> Self`
+  - `fn zxzw(self: Self) -> Self`
+  - `fn zxwx(self: Self) -> Self`
+  - `fn zxwy(self: Self) -> Self`
+  - `fn zxwz(self: Self) -> Self`
+  - `fn zxww(self: Self) -> Self`
+  - `fn zyxx(self: Self) -> Self`
+  - `fn zyxy(self: Self) -> Self`
+  - `fn zyxz(self: Self) -> Self`
+  - `fn zyxw(self: Self) -> Self`
+  - `fn zyyx(self: Self) -> Self`
+  - `fn zyyy(self: Self) -> Self`
+  - `fn zyyz(self: Self) -> Self`
+  - `fn zyyw(self: Self) -> Self`
+  - `fn zyzx(self: Self) -> Self`
+  - `fn zyzy(self: Self) -> Self`
+  - `fn zyzz(self: Self) -> Self`
+  - `fn zyzw(self: Self) -> Self`
+  - `fn zywx(self: Self) -> Self`
+  - `fn zywy(self: Self) -> Self`
+  - `fn zywz(self: Self) -> Self`
+  - `fn zyww(self: Self) -> Self`
+  - `fn zzxx(self: Self) -> Self`
+  - `fn zzxy(self: Self) -> Self`
+  - `fn zzxz(self: Self) -> Self`
+  - `fn zzxw(self: Self) -> Self`
+  - `fn zzyx(self: Self) -> Self`
+  - `fn zzyy(self: Self) -> Self`
+  - `fn zzyz(self: Self) -> Self`
+  - `fn zzyw(self: Self) -> Self`
+  - `fn zzzx(self: Self) -> Self`
+  - `fn zzzy(self: Self) -> Self`
+  - `fn zzzz(self: Self) -> Self`
+  - `fn zzzw(self: Self) -> Self`
+  - `fn zzwx(self: Self) -> Self`
+  - `fn zzwy(self: Self) -> Self`
+  - `fn zzwz(self: Self) -> Self`
+  - `fn zzww(self: Self) -> Self`
+  - `fn zwxx(self: Self) -> Self`
+  - `fn zwxy(self: Self) -> Self`
+  - `fn zwxz(self: Self) -> Self`
+  - `fn zwxw(self: Self) -> Self`
+  - `fn zwyx(self: Self) -> Self`
+  - `fn zwyy(self: Self) -> Self`
+  - `fn zwyz(self: Self) -> Self`
+  - `fn zwyw(self: Self) -> Self`
+  - `fn zwzx(self: Self) -> Self`
+  - `fn zwzy(self: Self) -> Self`
+  - `fn zwzz(self: Self) -> Self`
+  - `fn zwzw(self: Self) -> Self`
+  - `fn zwwx(self: Self) -> Self`
+  - `fn zwwy(self: Self) -> Self`
+  - `fn zwwz(self: Self) -> Self`
+  - `fn zwww(self: Self) -> Self`
+  - `fn wxxx(self: Self) -> Self`
+  - `fn wxxy(self: Self) -> Self`
+  - `fn wxxz(self: Self) -> Self`
+  - `fn wxxw(self: Self) -> Self`
+  - `fn wxyx(self: Self) -> Self`
+  - `fn wxyy(self: Self) -> Self`
+  - `fn wxyz(self: Self) -> Self`
+  - `fn wxyw(self: Self) -> Self`
+  - `fn wxzx(self: Self) -> Self`
+  - `fn wxzy(self: Self) -> Self`
+  - `fn wxzz(self: Self) -> Self`
+  - `fn wxzw(self: Self) -> Self`
+  - `fn wxwx(self: Self) -> Self`
+  - `fn wxwy(self: Self) -> Self`
+  - `fn wxwz(self: Self) -> Self`
+  - `fn wxww(self: Self) -> Self`
+  - `fn wyxx(self: Self) -> Self`
+  - `fn wyxy(self: Self) -> Self`
+  - `fn wyxz(self: Self) -> Self`
+  - `fn wyxw(self: Self) -> Self`
+  - `fn wyyx(self: Self) -> Self`
+  - `fn wyyy(self: Self) -> Self`
+  - `fn wyyz(self: Self) -> Self`
+  - `fn wyyw(self: Self) -> Self`
+  - `fn wyzx(self: Self) -> Self`
+  - `fn wyzy(self: Self) -> Self`
+  - `fn wyzz(self: Self) -> Self`
+  - `fn wyzw(self: Self) -> Self`
+  - `fn wywx(self: Self) -> Self`
+  - `fn wywy(self: Self) -> Self`
+  - `fn wywz(self: Self) -> Self`
+  - `fn wyww(self: Self) -> Self`
+  - `fn wzxx(self: Self) -> Self`
+  - `fn wzxy(self: Self) -> Self`
+  - `fn wzxz(self: Self) -> Self`
+  - `fn wzxw(self: Self) -> Self`
+  - `fn wzyx(self: Self) -> Self`
+  - `fn wzyy(self: Self) -> Self`
+  - `fn wzyz(self: Self) -> Self`
+  - `fn wzyw(self: Self) -> Self`
+  - `fn wzzx(self: Self) -> Self`
+  - `fn wzzy(self: Self) -> Self`
+  - `fn wzzz(self: Self) -> Self`
+  - `fn wzzw(self: Self) -> Self`
+  - `fn wzwx(self: Self) -> Self`
+  - `fn wzwy(self: Self) -> Self`
+  - `fn wzwz(self: Self) -> Self`
+  - `fn wzww(self: Self) -> Self`
+  - `fn wwxx(self: Self) -> Self`
+  - `fn wwxy(self: Self) -> Self`
+  - `fn wwxz(self: Self) -> Self`
+  - `fn wwxw(self: Self) -> Self`
+  - `fn wwyx(self: Self) -> Self`
+  - `fn wwyy(self: Self) -> Self`
+  - `fn wwyz(self: Self) -> Self`
+  - `fn wwyw(self: Self) -> Self`
+  - `fn wwzx(self: Self) -> Self`
+  - `fn wwzy(self: Self) -> Self`
+  - `fn wwzz(self: Self) -> Self`
+  - `fn wwzw(self: Self) -> Self`
+  - `fn wwwx(self: Self) -> Self`
+  - `fn wwwy(self: Self) -> Self`
+  - `fn wwwz(self: Self) -> Self`
+  - `fn wwww(self: Self) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: &u32) -> Self`
+- **Rem**
+  - `fn rem(self: Self, rhs: i32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: u8) -> <Self as >::Output`
+- **BitOrAssign**
+  - `fn bitor_assign(self: & mut Self, rhs: Self)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &i32)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &i32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: i8) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: u64)`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Default**
+  - `fn default() -> Self`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: Self)`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, rhs: &Self)`
+- **Div**
+  - `fn div(self: Self, rhs: &Self) -> Self`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: &i32) -> Self`
+- **From**
+  - `fn from((v, w): (IVec3, i32)) -> Self`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: i64)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &u64)`
+- **From**
+  - `fn from((v, u): (IVec2, IVec2)) -> Self`
+- **Add**
+  - `fn add(self: Self, rhs: Self) -> Self`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: &i32)`
+- **Shl**
+  - `fn shl(self: Self, rhs: &Self) -> Self`
+- **TryFrom**
+  - `fn try_from(v: I64Vec4) -> Result<Self, <Self as >::Error>`
+- **Shl**
+  - `fn shl(self: Self, rhs: u32) -> <Self as >::Output`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: i32)`
+- **BitOrAssign**
+  - `fn bitor_assign(self: & mut Self, rhs: i32)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &i64)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &Self) -> Self`
+- **Rem**
+  - `fn rem(self: Self, rhs: &Self) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: &u8) -> Self`
+- **Shl**
+  - `fn shl(self: Self, rhs: i32) -> <Self as >::Output`
+- **Shl**
+  - `fn shl(self: Self, rhs: &UVec4) -> Self`
+- **AsRefVectorParts**
+  - `fn as_ref_parts(self: &Self) -> &[i32; 4]`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, rhs: &i32)`
+- **Shl**
+  - `fn shl(self: Self, rhs: &i8) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: &UVec4) -> Self`
+- **CreateFrom**
+  - `fn create_from<B>(reader: & mut $crate::private::Reader<B>) -> Self`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: &Self)`
+- **RemAssign**
+  - `fn rem_assign(self: & mut Self, rhs: i32)`
+- **BitXor**
+  - `fn bitxor(self: Self, rhs: Self) -> <Self as >::Output`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: u8)`
+- **Mul**
+  - `fn mul(self: Self, rhs: &i32) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: u64) -> <Self as >::Output`
+- **Sub**
+  - `fn sub(self: Self, rhs: i32) -> Self`
+- **AsMut**
+  - `fn as_mut(self: & mut Self) -> & mut [i32; 4]`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: i8)`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &u16)`
+- **Product**
+  - `fn product<I>(iter: I) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: &u16) -> Self`
+- **Shr**
+  - `fn shr(self: Self, rhs: i64) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: &i16)`
+- **From**
+  - `fn from(v: I8Vec4) -> Self`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: Self)`
+- **Shr**
+  - `fn shr(self: Self, rhs: &i16) -> Self`
+- **BitXor**
+  - `fn bitxor(self: Self, rhs: i32) -> <Self as >::Output`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: u32)`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: &Self)`
+- **Mul**
+  - `fn mul(self: Self, rhs: Self) -> Self`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: &i32)`
+- **BitOr**
+  - `fn bitor(self: Self, rhs: &Self) -> Self`
+- **ShlAssign**
+  - `fn shl_assign(self: & mut Self, rhs: i32)`
+- **ShrAssign**
+  - `fn shr_assign(self: & mut Self, rhs: &u32)`
+
+
+
+## glam::i32::ivec4::ivec4
+
+*Function*
+
+Creates a 4-dimensional vector.
+
+```rust
+fn ivec4(x: i32, y: i32, z: i32, w: i32) -> IVec4
+```
+
+
+

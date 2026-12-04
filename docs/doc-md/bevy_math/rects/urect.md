@@ -1,0 +1,119 @@
+**bevy_math > rects > urect**
+
+# Module: rects::urect
+
+## Contents
+
+**Structs**
+
+- [`URect`](#urect) - A rectangle defined by two opposite corners.
+
+---
+
+## bevy_math::rects::urect::URect
+
+*Struct*
+
+A rectangle defined by two opposite corners.
+
+The rectangle is axis aligned, and defined by its minimum and maximum coordinates,
+stored in `URect::min` and `URect::max`, respectively. The minimum/maximum invariant
+must be upheld by the user when directly assigning the fields, otherwise some methods
+produce invalid results. It is generally recommended to use one of the constructor
+methods instead, which will ensure this invariant is met, unless you already have
+the minimum and maximum corners.
+
+**Fields:**
+- `min: crate::UVec2` - The minimum corner point of the rect.
+- `max: crate::UVec2` - The maximum corner point of the rect.
+
+**Methods:**
+
+- `fn new(x0: u32, y0: u32, x1: u32, y1: u32) -> Self` - Create a new rectangle from two corner points.
+- `fn from_corners(p0: UVec2, p1: UVec2) -> Self` - Create a new rectangle from two corner points.
+- `fn from_center_size(origin: UVec2, size: UVec2) -> Self` - Create a new rectangle from its center and size.
+- `fn from_center_half_size(origin: UVec2, half_size: UVec2) -> Self` - Create a new rectangle from its center and half-size.
+- `fn is_empty(self: &Self) -> bool` - Check if the rectangle is empty.
+- `fn width(self: &Self) -> u32` - Rectangle width (max.x - min.x).
+- `fn height(self: &Self) -> u32` - Rectangle height (max.y - min.y).
+- `fn size(self: &Self) -> UVec2` - Rectangle size.
+- `fn half_size(self: &Self) -> UVec2` - Rectangle half-size.
+- `fn center(self: &Self) -> UVec2` - The center point of the rectangle.
+- `fn contains(self: &Self, point: UVec2) -> bool` - Check if a point lies within this rectangle, inclusive of its edges.
+- `fn union(self: &Self, other: Self) -> Self` - Build a new rectangle formed of the union of this rectangle and another rectangle.
+- `fn union_point(self: &Self, other: UVec2) -> Self` - Build a new rectangle formed of the union of this rectangle and a point.
+- `fn intersect(self: &Self, other: Self) -> Self` - Build a new rectangle formed of the intersection of this rectangle and another rectangle.
+- `fn inflate(self: &Self, expansion: i32) -> Self` - Create a new rectangle by expanding it evenly on all sides.
+- `fn as_rect(self: &Self) -> Rect` - Returns self as [`Rect`] (f32)
+- `fn as_irect(self: &Self) -> IRect` - Returns self as [`IRect`] (i32)
+
+**Traits:** Copy, Eq
+
+**Trait Implementations:**
+
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Default**
+  - `fn default() -> Self`
+- **PartialReflect**
+  - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
+  - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
+  - `fn reflect_kind(self: &Self) -> bevy_reflect::ReflectKind`
+  - `fn reflect_ref(self: &Self) -> bevy_reflect::ReflectRef`
+  - `fn reflect_mut(self: & mut Self) -> bevy_reflect::ReflectMut`
+  - `fn reflect_owned(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::ReflectOwned`
+  - `fn try_into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>>`
+  - `fn try_as_reflect(self: &Self) -> ::core::option::Option<&dyn bevy_reflect::Reflect>`
+  - `fn try_as_reflect_mut(self: & mut Self) -> ::core::option::Option<& mut dyn bevy_reflect::Reflect>`
+  - `fn into_partial_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>`
+  - `fn as_partial_reflect(self: &Self) -> &dyn bevy_reflect::PartialReflect`
+  - `fn as_partial_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::PartialReflect`
+  - `fn reflect_hash(self: &Self) -> ::core::option::Option<u64>`
+  - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
+  - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
+  - `fn debug(self: &Self, f: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
+  - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+- **Reflect**
+  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
+  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
+  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
+  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
+  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
+  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
+  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+
+
+
