@@ -1,4 +1,5 @@
 # Bevyカスタムレンダーフェーズ実装（custom-render-phase）とBevyレンダリング構造の対比・対応詳細解説
+made by Gemini
 
 BevyエンジンはBevy 0.6以降、メインワールド（Main World）のゲームロジックとレンダーワールド（Render World）の描画処理を分離したパイプライン化レンダラー（Pipelined Renderer）を採用しています。本ドキュメントは、Bevy公式サンプル`custom-render-phase`をベースとした学習用リポジトリ`77ko88ok/bevy-custom-render-phase-practice`の実装コード（`src/main.rs` / `custom_render_phase.rs` および `assets/shaders/custom_stencil.wesl`）に含まれるすべての構造体、トレイト、関数、型エイリアス、ジェネリクス、システムが、Bevyの内部クレートAPI（`bevy_render`、`bevy_pbr`、`bevy_core_pipeline`）、公式ドキュメント、リリースノートの概念とどのように対応しているかを詳細に解き明かした技術リファレンスです。
 
