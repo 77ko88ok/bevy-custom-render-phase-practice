@@ -33,25 +33,25 @@ fn custom_draw_system
 ```
 */
 
-mod descriptor;
-mod phase_item;
-mod getbatch;
-mod extract_camera_phases;
-mod queue_custom_meshes;
+mod descriptor_annotated;
+mod phase_item_annotated;
+mod getbatch_annotated;
+mod extract_camera_phases_annotated;
+mod queue_custom_meshes_annotated;
 mod custom_draw_system_annotated;
 
-use descriptor::{
+use descriptor_annotated::{
     StencilPipeline,
     init_stencil_pipeline,
 };
-use phase_item::{
+use phase_item_annotated::{
     Stencil3d,
     DrawMesh3dStencil
 };
 
-use extract_camera_phases::extract_camera_phases;
+use extract_camera_phases_annotated::extract_camera_phases;
 
-use queue_custom_meshes::{
+use queue_custom_meshes_annotated::{
     PendingCustomMeshQueues,
     queue_custom_meshes,
 };

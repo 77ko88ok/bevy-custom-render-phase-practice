@@ -1,6 +1,6 @@
 use bevy_custom_render_phase_practice::*;
 
-use super::phase_item::Stencil3d;
+use super::phase_item_annotated::Stencil3d;
 
 // ============================================================================
 // custom_draw_system_annotated.rs
