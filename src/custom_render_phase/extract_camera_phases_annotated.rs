@@ -20,23 +20,23 @@ use super::phase_item_annotated::Stencil3d;
 //
 // ============================================================================
 
-// ----------------------------------------------------------------------------
-// 概要
-//
-// `extract_camera_phases` は `ExtractSchedule` で実行されるシステムです。
-// メインワールドのアクティブな `Camera3d` を走査し、レンダーワールドの
-// `ViewSortedRenderPhases<Stencil3d>` に対して、ビューごとのフェーズ
-// バッファをフレーム初期化・クリーンアップします。
-//
-// Bevy のパイプライン化レンダラーでは、メインワールドのカメラ情報が
-// `Extract` によりレンダーワールドへ抽出され、そこから `RetainedViewEntity`
-// (ビューの固有ID) が生成されます。この ID をキーに `ViewSortedRenderPhases`
-// 内の `SortedRenderPhase<Stencil3d>` を毎フレーム準備します。
-
+/// ----------------------------------------------------------------------------
+/// 概要
+///
+/// `extract_camera_phases` は `ExtractSchedule` で実行されるシステムです。
+/// メインワールドのアクティブな `Camera3d` を走査し、レンダーワールドの
+/// `ViewSortedRenderPhases<Stencil3d>` に対して、ビューごとのフェーズ
+/// バッファをフレーム初期化・クリーンアップします。
+///
+/// Bevy のパイプライン化レンダラーでは、メインワールドのカメラ情報が
+/// `Extract` によりレンダーワールドへ抽出され、そこから `RetainedViewEntity`
+/// (ビューの固有ID) が生成されます。この ID をキーに `ViewSortedRenderPhases`
+/// 内の `SortedRenderPhase<Stencil3d>` を毎フレーム準備します。
+///
 /// カメラごとのステンシルフェーズ抽出システム。
 ///
 /// `ExtractSchedule` で実行され、メインワールドの `Camera3d` から
-//  レンダーワールド側のフェーズバッファを準備します。
+///  レンダーワールド側のフェーズバッファを準備します。
 pub fn extract_camera_phases(
     // 変更可能な `ViewSortedRenderPhases<Stencil3d>` リソース。
     // `bevy_render::render_phase::ViewSortedRenderPhases` は、

@@ -79,16 +79,23 @@ impl Plugin for MeshStencilPhasePlugin {
             return;
         };
 
-        render_app.init_resource::<SpecializedMeshPipelines<StencilPipeline>>()
+        render_app
+        .init_resource::<SpecializedMeshPipelines<StencilPipeline>>()
         .init_resource::<DrawFunctions<Stencil3d>>()
         .add_render_command::<Stencil3d, DrawMesh3dStencil>()
         .init_resource::<ViewSortedRenderPhases<Stencil3d>>()
         .init_resource::<PendingCustomMeshQueues>()
+
+        // メインワールドのアクティブなCamera3dを抽出して、レンダーワールドのViewSortedRenderPhasesの各ビュー用のフェーズバッファを初期化する
+        .add_systems(ExtractSchedule, extract_camera_phases)
+
+        // GPUパイプラインリソース（StencilPipeline）の初期化
+        // MeshPipelineとWESL shader assetsをロードしてワールドに差し込む
         .add_systems(
             RenderStartup,
             init_stencil_pipeline.after(MeshPipelineSystems)
         )
-        .add_systems(ExtractSchedule, extract_camera_phases)
+
         .add_systems(
             Render,
             (
